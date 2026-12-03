@@ -4,18 +4,11 @@ import type { NapiResolveOptions } from 'unrs-resolver'
 import type { PluginName } from './utils.js'
 
 export type Primitive =
-  | bigint
-  | boolean
-  | number
-  | string
-  | symbol
-  | null
-  | undefined
+  bigint | boolean | number | string | symbol | null | undefined
 
 // Inlined from type-fest to keep its helpers out of this package's dependencies.
 export type LiteralUnion<LiteralType, BaseType extends Primitive> =
-  | LiteralType
-  | (BaseType & Record<never, never>)
+  LiteralType | (BaseType & Record<never, never>)
 
 type IsUpper<C extends string> =
   C extends Uppercase<C> ? (C extends Lowercase<C> ? false : true) : false
@@ -60,7 +53,6 @@ export type DocStyle = 'jsdoc' | 'tomdoc'
 
 export interface ResultNotFound {
   found: false
-  // eslint-disable-next-line sonarjs/no-redundant-optional
   path?: undefined
 }
 
@@ -69,13 +61,15 @@ export interface ResultFound {
   path: string | null
 }
 
-// eslint-disable-line sonarjs/todo-tag -- TODO: remove prefix New in the next major version
+// eslint-disable-next-line sonarjs/todo-tag
+// TODO: remove prefix New in the next major version
 export type NewResolverResolve = (
   modulePath: string,
   sourceFile: string,
 ) => ResolvedResult
 
-// eslint-disable-line sonarjs/todo-tag -- TODO: remove prefix New in the next major version
+// eslint-disable-next-line sonarjs/todo-tag
+// TODO: remove prefix New in the next major version
 export interface NewResolver {
   interfaceVersion: 3
   /** Optional name for the resolver, this is used in logs/debug output */
@@ -88,8 +82,10 @@ export type Resolver = LegacyResolver | NewResolver
 export type ResolvedResult = ResultFound | ResultNotFound
 
 // based on https://github.com/DefinitelyTyped/DefinitelyTyped/blob/157f2565d64cbc03165a2284bf0e5176af18d991/types/resolve/index.d.ts#L93-L122
-export interface NodeResolverOptions
-  extends Omit<NapiResolveOptions, 'extensions'> {
+export interface NodeResolverOptions extends Omit<
+  NapiResolveOptions,
+  'extensions'
+> {
   /** Directory to begin resolving from (defaults to __dirname) */
   basedir?: string
   /** Set to false to exclude node core modules (e.g. fs) from the search */
@@ -169,8 +165,7 @@ export interface LegacyResolverV2<T> {
 }
 
 export type LegacyResolver<T = unknown, U = T> =
-  | LegacyResolverV1<U>
-  | LegacyResolverV2<T>
+  LegacyResolverV1<U> | LegacyResolverV2<T>
 
 export interface LegacyResolverObjectBase {
   // node, typescript, webpack...

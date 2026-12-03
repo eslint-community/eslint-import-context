@@ -2,7 +2,7 @@ import { lazy, Suspense } from 'react'
 import { Route, BrowserRouter as Router, Routes } from 'react-router-dom'
 
 import './global.css'
-import 'github-markdown-css'
+import 'github-markdown-css/github-markdown.css'
 
 const Readme_ = lazy(() => import('../README.md'))
 
