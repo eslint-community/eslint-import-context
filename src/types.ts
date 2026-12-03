@@ -7,7 +7,8 @@ export type Primitive = bigint | boolean | number | string | symbol | null | und
 
 // Inlined from type-fest to keep its helpers out of this package's dependencies.
 export type LiteralUnion<LiteralType, BaseType extends Primitive> =
-  LiteralType | (BaseType & Record<never, never>)
+  | LiteralType
+  | (BaseType & Record<never, never>)
 
 type IsUpper<C extends string> =
   C extends Uppercase<C> ? (C extends Lowercase<C> ? false : true) : false
@@ -57,11 +58,9 @@ export interface ResultFound {
   path: string | null
 }
 
-// eslint-disable-next-line sonarjs/todo-tag
 // TODO: remove prefix New in the next major version
 export type NewResolverResolve = (modulePath: string, sourceFile: string) => ResolvedResult
 
-// eslint-disable-next-line sonarjs/todo-tag
 // TODO: remove prefix New in the next major version
 export interface NewResolver {
   interfaceVersion: 3
@@ -83,23 +82,21 @@ export interface NodeResolverOptions extends Omit<NapiResolveOptions, 'extension
   /** Array of file extensions to search in order (defaults to ['.js']) */
   extensions?: string | readonly string[]
   /**
-   * Require.paths array to use if nothing is found on the normal node_modules
-   * recursive walk (probably don't use this)
+   * Require.paths array to use if nothing is found on the normal node_modules recursive walk
+   * (probably don't use this)
    */
   paths?: string | readonly string[]
   /**
-   * Directory (or directories) in which to recursively look for modules.
-   * (default to 'node_modules')
+   * Directory (or directories) in which to recursively look for modules. (default to
+   * 'node_modules')
    */
   moduleDirectory?: string | readonly string[]
   /**
-   * If true, doesn't resolve `basedir` to real path before resolving. This is
-   * the way Node resolves dependencies when executed with the
-   * --preserve-symlinks flag.
+   * If true, doesn't resolve `basedir` to real path before resolving. This is the way Node resolves
+   * dependencies when executed with the --preserve-symlinks flag.
    *
-   * Note: this property is currently true by default but it will be changed to
-   * false in the next major version because Node's resolution algorithm does
-   * not preserve symlinks by default.
+   * Note: this property is currently true by default but it will be changed to false in the next
+   * major version because Node's resolution algorithm does not preserve symlinks by default.
    */
   preserveSymlinks?: boolean
 
