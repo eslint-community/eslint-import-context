@@ -40,8 +40,12 @@ jobs:
       - name: Install Dependencies
         run: yarn --immutable
 
-      - name: Build, Lint and Test
-        run: yarn run-s build lint test
+      - name: Build and Test
+        run: yarn run-s build test
+
+      - name: Lint
+        if: matrix.node > 20
+        run: yarn lint
         env:
           PARSER_NO_WATCH: true
 
