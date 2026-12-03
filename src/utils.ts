@@ -12,11 +12,11 @@ export type PluginName = typeof pluginName
 
 const tsconfigCache = new Map<string, TsConfigJsonResolved | null | undefined>()
 
-// eslint-disable-next-line sonarjs/cognitive-complexity
 export function getTsconfigWithContext(context: ChildContext | RuleContext) {
   const parserOptions =
-    // eslint-disable-next-line sonarjs/deprecation
-    context.languageOptions?.parserOptions || context.parserOptions
+    context.languageOptions?.parserOptions ||
+    // oxlint-disable-next-line typescript/no-deprecated -- fallback for legacy ESLint contexts
+    context.parserOptions
   let tsconfigRootDir = parserOptions?.tsconfigRootDir
   const project = parserOptions?.project
   const cacheKey = stableHash([tsconfigRootDir, project])
@@ -25,18 +25,17 @@ export function getTsconfigWithContext(context: ChildContext | RuleContext) {
     tsconfig = tsconfigCache.get(cacheKey)
   } else {
     tsconfigRootDir ||=
-      // eslint-disable-next-line sonarjs/todo-tag
       // TODO: uncomment in next major
       // context.cwd ||
       process.cwd()
     let tsconfigResult: TsConfigResult | null | undefined
     if (project) {
       const projects = Array.isArray(project) ? project : [project]
-      for (const project of projects) {
+      for (const projectPath of projects) {
         tsconfigResult = getTsconfig(
-          project === true
+          projectPath === true
             ? context.physicalFilename
-            : path.resolve(tsconfigRootDir, project),
+            : path.resolve(tsconfigRootDir, projectPath),
         )
         if (tsconfigResult) {
           break

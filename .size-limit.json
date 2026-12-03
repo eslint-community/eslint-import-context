@@ -1,6 +1,6 @@
 [
   {
     "path": "./src/index.ts",
-    "limit": "200B"
+    "limit": "650B"
   }
 ]

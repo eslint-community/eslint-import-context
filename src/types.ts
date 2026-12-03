@@ -3,12 +3,12 @@ import type { NapiResolveOptions } from 'unrs-resolver'
 
 import type { PluginName } from './utils.js'
 
-export type Primitive =
-  bigint | boolean | number | string | symbol | null | undefined
+export type Primitive = bigint | boolean | number | string | symbol | null | undefined
 
 // Inlined from type-fest to keep its helpers out of this package's dependencies.
 export type LiteralUnion<LiteralType, BaseType extends Primitive> =
-  LiteralType | (BaseType & Record<never, never>)
+  | LiteralType
+  | (BaseType & Record<never, never>)
 
 type IsUpper<C extends string> =
   C extends Uppercase<C> ? (C extends Lowercase<C> ? false : true) : false
@@ -24,10 +24,7 @@ export type KebabCase<S extends string> = S extends ''
       : `${Lowercase<First>}${KebabCaseRest<Rest, First>}`
     : S
 
-export type KebabCaseRest<
-  S extends string,
-  Prev extends string = 'sep',
-> = S extends ''
+export type KebabCaseRest<S extends string, Prev extends string = 'sep'> = S extends ''
   ? S
   : S extends `${infer First}${infer Rest}`
     ? First extends ' ' | '_' | '-'
@@ -61,14 +58,9 @@ export interface ResultFound {
   path: string | null
 }
 
-// eslint-disable-next-line sonarjs/todo-tag
 // TODO: remove prefix New in the next major version
-export type NewResolverResolve = (
-  modulePath: string,
-  sourceFile: string,
-) => ResolvedResult
+export type NewResolverResolve = (modulePath: string, sourceFile: string) => ResolvedResult
 
-// eslint-disable-next-line sonarjs/todo-tag
 // TODO: remove prefix New in the next major version
 export interface NewResolver {
   interfaceVersion: 3
@@ -82,10 +74,7 @@ export type Resolver = LegacyResolver | NewResolver
 export type ResolvedResult = ResultFound | ResultNotFound
 
 // based on https://github.com/DefinitelyTyped/DefinitelyTyped/blob/157f2565d64cbc03165a2284bf0e5176af18d991/types/resolve/index.d.ts#L93-L122
-export interface NodeResolverOptions extends Omit<
-  NapiResolveOptions,
-  'extensions'
-> {
+export interface NodeResolverOptions extends Omit<NapiResolveOptions, 'extensions'> {
   /** Directory to begin resolving from (defaults to __dirname) */
   basedir?: string
   /** Set to false to exclude node core modules (e.g. fs) from the search */
@@ -93,23 +82,21 @@ export interface NodeResolverOptions extends Omit<
   /** Array of file extensions to search in order (defaults to ['.js']) */
   extensions?: string | readonly string[]
   /**
-   * Require.paths array to use if nothing is found on the normal node_modules
-   * recursive walk (probably don't use this)
+   * Require.paths array to use if nothing is found on the normal node_modules recursive walk
+   * (probably don't use this)
    */
   paths?: string | readonly string[]
   /**
-   * Directory (or directories) in which to recursively look for modules.
-   * (default to 'node_modules')
+   * Directory (or directories) in which to recursively look for modules. (default to
+   * 'node_modules')
    */
   moduleDirectory?: string | readonly string[]
   /**
-   * If true, doesn't resolve `basedir` to real path before resolving. This is
-   * the way Node resolves dependencies when executed with the
-   * --preserve-symlinks flag.
+   * If true, doesn't resolve `basedir` to real path before resolving. This is the way Node resolves
+   * dependencies when executed with the --preserve-symlinks flag.
    *
-   * Note: this property is currently true by default but it will be changed to
-   * false in the next major version because Node's resolution algorithm does
-   * not preserve symlinks by default.
+   * Note: this property is currently true by default but it will be changed to false in the next
+   * major version because Node's resolution algorithm does not preserve symlinks by default.
    */
   preserveSymlinks?: boolean
 
@@ -137,10 +124,7 @@ export interface TsResolverOptions extends NapiResolveOptions {
   extensions?: string[]
 }
 
-export type LegacyResolverName = LiteralUnion<
-  'node' | 'typescript' | 'webpack',
-  string
->
+export type LegacyResolverName = LiteralUnion<'node' | 'typescript' | 'webpack', string>
 
 export type LegacyResolverResolveImport<T = unknown> = (
   modulePath: string,
@@ -164,8 +148,7 @@ export interface LegacyResolverV2<T> {
   resolve: LegacyResolverResolve<T>
 }
 
-export type LegacyResolver<T = unknown, U = T> =
-  LegacyResolverV1<U> | LegacyResolverV2<T>
+export type LegacyResolver<T = unknown, U = T> = LegacyResolverV1<U> | LegacyResolverV2<T>
 
 export interface LegacyResolverObjectBase {
   // node, typescript, webpack...

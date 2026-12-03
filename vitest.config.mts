@@ -8,7 +8,8 @@ export default defineConfig({
     globals: true,
     coverage: {
       enabled: true,
-      include: ['src'],
+      include: ['src/**'],
+      provider: 'v8',
       reporter: ['lcov', 'json', 'text'],
     },
   },

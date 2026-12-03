@@ -7,12 +7,7 @@ import type {
 } from 'eslint-import-context'
 import * as getTsconfig from 'get-tsconfig'
 
-import {
-  FIXTURES_PATH,
-  TEST_FILENAME,
-  testContext,
-  testFilePath,
-} from './utils.js'
+import { FIXTURES_PATH, TEST_FILENAME, testContext, testFilePath } from './utils.js'
 
 vi.mock('get-tsconfig', { spy: true })
 
@@ -25,6 +20,7 @@ const createContext = (
   parserOptions: RuleContext['languageOptions']['parserOptions'] = {},
 ): RuleContext => ({
   ...testContext(),
+  // oxlint-disable-next-line typescript/no-deprecated -- exercise the legacy fallback
   parserOptions,
 })
 
@@ -64,13 +60,10 @@ describe('getTsconfigWithContext', () => {
     expect(result2).toBe(mockTsConfig)
   })
 
-  test.todo(
-    'falls back to `context.cwd` when tsconfigRootDir is not provided',
-    () => {
-      getTsconfigWithContext(fakeContext)
-      expect(spied).toHaveBeenCalledWith(FIXTURES_PATH)
-    },
-  )
+  test.todo('falls back to `context.cwd` when tsconfigRootDir is not provided', () => {
+    getTsconfigWithContext(fakeContext)
+    expect(spied).toHaveBeenCalledWith(FIXTURES_PATH)
+  })
 
   test('uses tsconfigRootDir when provided', () => {
     getTsconfigWithContext(createContext({ tsconfigRootDir }))
@@ -105,18 +98,9 @@ describe('getTsconfigWithContext', () => {
     const result = getTsconfigWithContext(context)
 
     // Should have tried all three paths
-    expect(spied).toHaveBeenNthCalledWith(
-      1,
-      path.resolve(tsconfigRootDir, projects[0]),
-    )
-    expect(spied).toHaveBeenNthCalledWith(
-      2,
-      path.resolve(tsconfigRootDir, projects[1]),
-    )
-    expect(spied).toHaveBeenNthCalledWith(
-      3,
-      path.resolve(tsconfigRootDir, projects[2]),
-    )
+    expect(spied).toHaveBeenNthCalledWith(1, path.resolve(tsconfigRootDir, projects[0]))
+    expect(spied).toHaveBeenNthCalledWith(2, path.resolve(tsconfigRootDir, projects[1]))
+    expect(spied).toHaveBeenNthCalledWith(3, path.resolve(tsconfigRootDir, projects[2]))
 
     expect(result).toBe(mockTsConfig)
   })
