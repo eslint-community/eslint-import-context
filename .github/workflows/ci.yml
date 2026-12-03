@@ -41,7 +41,9 @@ jobs:
         run: yarn --immutable
 
       - name: Build and Test
-        run: yarn concurrently -r 'yarn:build' 'yarn:test'
+        run: |
+          yarn build
+          yarn test
 
       - name: Lint
         if: matrix.node > 20
