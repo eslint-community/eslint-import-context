@@ -11,6 +11,7 @@ export function testFilePath(relativePath = 'foo.js') {
 export const TEST_FILENAME = testFilePath()
 
 export function testContext(settings?: PluginSettings) {
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- partial context stub for tests
   return {
     cwd: FIXTURES_PATH,
     physicalFilename: TEST_FILENAME,

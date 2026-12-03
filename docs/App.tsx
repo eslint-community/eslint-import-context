@@ -4,33 +4,36 @@ import { Route, BrowserRouter as Router, Routes } from 'react-router-dom'
 import './global.css'
 import 'github-markdown-css/github-markdown.css'
 
-const Readme_ = lazy(() => import('../README.md'))
+const ReadmeModule = lazy(() => import('../README.md'))
 
 const Readme = () => (
   <Suspense>
-    <Readme_ />
+    <ReadmeModule />
   </Suspense>
 )
 
-const Changelog_ = lazy(() => import('../CHANGELOG.md'))
+const ChangelogModule = lazy(() => import('../CHANGELOG.md'))
 
 const Changelog = () => (
   <Suspense>
-    <Changelog_ />
+    <ChangelogModule />
   </Suspense>
 )
+
+const changelogElement = <Changelog />
+const readmeElement = <Readme />
 
 export const App = () => (
   <Router>
     <Routes>
       <Route
         path="/CHANGELOG.md"
-        element={<Changelog />}
-      ></Route>
+        element={changelogElement}
+      />
       <Route
         path="/"
-        element={<Readme />}
-      ></Route>
+        element={readmeElement}
+      />
     </Routes>
   </Router>
 )

@@ -13,7 +13,10 @@ export type PluginName = typeof pluginName
 const tsconfigCache = new Map<string, TsConfigJsonResolved | null | undefined>()
 
 export function getTsconfigWithContext(context: ChildContext | RuleContext) {
-  const parserOptions = context.languageOptions?.parserOptions || context.parserOptions
+  const parserOptions =
+    context.languageOptions?.parserOptions ||
+    // oxlint-disable-next-line typescript/no-deprecated -- fallback for legacy ESLint contexts
+    context.parserOptions
   let tsconfigRootDir = parserOptions?.tsconfigRootDir
   const project = parserOptions?.project
   const cacheKey = stableHash([tsconfigRootDir, project])
@@ -28,9 +31,11 @@ export function getTsconfigWithContext(context: ChildContext | RuleContext) {
     let tsconfigResult: TsConfigResult | null | undefined
     if (project) {
       const projects = Array.isArray(project) ? project : [project]
-      for (const project of projects) {
+      for (const projectPath of projects) {
         tsconfigResult = getTsconfig(
-          project === true ? context.physicalFilename : path.resolve(tsconfigRootDir, project),
+          projectPath === true
+            ? context.physicalFilename
+            : path.resolve(tsconfigRootDir, projectPath),
         )
         if (tsconfigResult) {
           break

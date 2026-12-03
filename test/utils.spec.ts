@@ -20,6 +20,7 @@ const createContext = (
   parserOptions: RuleContext['languageOptions']['parserOptions'] = {},
 ): RuleContext => ({
   ...testContext(),
+  // oxlint-disable-next-line typescript/no-deprecated -- exercise the legacy fallback
   parserOptions,
 })
 
