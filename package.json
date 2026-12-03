@@ -114,6 +114,9 @@
   "resolutions": {
     "eslint-import-context": "link:."
   },
+  "publishConfig": {
+    "provenance": true
+  },
   "typeCoverage": {
     "atLeast": 100,
     "cache": true,
