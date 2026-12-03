@@ -1,5 +1,11 @@
 # Change Log
 
+## 0.2.2
+
+### Patch Changes
+
+- [#26](https://github.com/eslint-community/eslint-import-context/pull/26) [`f97c000`](https://github.com/eslint-community/eslint-import-context/commit/f97c000a3d4c06052cc302a3828d501c65065a57) Thanks [@remcohaszing](https://github.com/remcohaszing)! - fix(deps): mark `@typescript-eslint/utils` as an optional peer dependency and inline the `type-fest` helpers, which are now exported
+
 ## 0.2.1
 
 ### Patch Changes
