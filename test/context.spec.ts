@@ -1,6 +1,6 @@
-import { testContext } from './utils.js'
-
 import { setRuleContext, useRuleContext } from 'eslint-import-context'
+
+import { testContext } from './utils.js'
 
 describe('context', () => {
   it('should just work', () => {

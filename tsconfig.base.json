@@ -1,6 +1,5 @@
 {
-  // https://github.com/dominikg/tsconfck/issues/220
-  "extends": "./tsconfig.json",
+  "extends": ".",
   "compilerOptions": {
     "paths": {
       "eslint-import-context": ["./src/index.ts"]

@@ -1,11 +1,13 @@
 {
-  "extends": "@1stg/tsconfig/node",
+  "extends": "@1stg/tsconfig/node16",
   "compilerOptions": {
     // drop `tslib` dependency
     "importHelpers": false,
     "rootDir": ".",
+    "types": ["mdx", "node", "web", "vite/client"],
     // https://github.com/microsoft/TypeScript/wiki/Node-Target-Mapping#node-12
-    "target": "ES2019"
+    "target": "ES2019",
+    "verbatimModuleSyntax": false
   },
   "exclude": ["lib"]
 }

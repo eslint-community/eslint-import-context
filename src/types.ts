@@ -53,7 +53,6 @@ export type DocStyle = 'jsdoc' | 'tomdoc'
 
 export interface ResultNotFound {
   found: false
-  // eslint-disable-next-line sonarjs/no-redundant-optional
   path?: undefined
 }
 
@@ -62,13 +61,15 @@ export interface ResultFound {
   path: string | null
 }
 
-// eslint-disable-line sonarjs/todo-tag -- TODO: remove prefix New in the next major version
+// eslint-disable-next-line sonarjs/todo-tag
+// TODO: remove prefix New in the next major version
 export type NewResolverResolve = (
   modulePath: string,
   sourceFile: string,
 ) => ResolvedResult
 
-// eslint-disable-line sonarjs/todo-tag -- TODO: remove prefix New in the next major version
+// eslint-disable-next-line sonarjs/todo-tag
+// TODO: remove prefix New in the next major version
 export interface NewResolver {
   interfaceVersion: 3
   /** Optional name for the resolver, this is used in logs/debug output */

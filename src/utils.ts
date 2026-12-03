@@ -15,6 +15,7 @@ const tsconfigCache = new Map<string, TsConfigJsonResolved | null | undefined>()
 // eslint-disable-next-line sonarjs/cognitive-complexity
 export function getTsconfigWithContext(context: ChildContext | RuleContext) {
   const parserOptions =
+    // eslint-disable-next-line sonarjs/deprecation
     context.languageOptions?.parserOptions || context.parserOptions
   let tsconfigRootDir = parserOptions?.tsconfigRootDir
   const project = parserOptions?.project
@@ -23,10 +24,10 @@ export function getTsconfigWithContext(context: ChildContext | RuleContext) {
   if (tsconfigCache.has(cacheKey)) {
     tsconfig = tsconfigCache.get(cacheKey)
   } else {
-    tsconfigRootDir =
-      tsconfigRootDir ||
-      // eslint-disable-line sonarjs/todo-tag -- TODO: uncomment in next major
-      // || context.cwd
+    tsconfigRootDir ||=
+      // eslint-disable-next-line sonarjs/todo-tag
+      // TODO: uncomment in next major
+      // context.cwd ||
       process.cwd()
     let tsconfigResult: TsConfigResult | null | undefined
     if (project) {

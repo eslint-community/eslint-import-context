@@ -1,6 +1,10 @@
 import path from 'node:path'
 
 import { type Mock } from '@vitest/spy'
+import type {
+  getTsconfigWithContext as getTsconfigWithContext_,
+  RuleContext,
+} from 'eslint-import-context'
 import * as getTsconfig from 'get-tsconfig'
 
 import {
@@ -9,11 +13,6 @@ import {
   testContext,
   testFilePath,
 } from './utils.js'
-
-import type {
-  getTsconfigWithContext as getTsconfigWithContext_,
-  RuleContext,
-} from 'eslint-import-context'
 
 vi.mock('get-tsconfig', { spy: true })
 
@@ -65,11 +64,13 @@ describe('getTsconfigWithContext', () => {
     expect(result2).toBe(mockTsConfig)
   })
 
-  // eslint-disable-line sonarjs/todo-tag -- TODO: enable in next major
-  test.skip('falls back to `context.cwd` when tsconfigRootDir is not provided', () => {
-    getTsconfigWithContext(fakeContext)
-    expect(spied).toHaveBeenCalledWith(FIXTURES_PATH)
-  })
+  test.todo(
+    'falls back to `context.cwd` when tsconfigRootDir is not provided',
+    () => {
+      getTsconfigWithContext(fakeContext)
+      expect(spied).toHaveBeenCalledWith(FIXTURES_PATH)
+    },
+  )
 
   test('uses tsconfigRootDir when provided', () => {
     getTsconfigWithContext(createContext({ tsconfigRootDir }))
@@ -88,8 +89,7 @@ describe('getTsconfigWithContext', () => {
     expect(spied).toHaveBeenCalledWith(TEST_FILENAME)
   })
 
-  // eslint-disable-line sonarjs/fixme-tag -- FIXME: not sure why it's not working as expected
-  test.skip('tries multiple projects until finding a valid one', () => {
+  test.todo('tries multiple projects until finding a valid one', () => {
     const projects = ['invalid.json', 'also-invalid.json', 'valid.json']
     const context = createContext({
       tsconfigRootDir,
