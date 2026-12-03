@@ -41,11 +41,9 @@ jobs:
         run: yarn build
 
       - name: Create Release Pull Request or Publish to npm
-        uses: changesets/action@v1
+        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
         with:
-          commit: 'chore: release eslint-import-context'
-          title: 'chore: release eslint-import-context'
-          version: yarn run version
-          publish: yarn release
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: 'chore: release eslint-import-context'
+          pr-title: 'chore: release eslint-import-context'
+          version-script: yarn run version
+          publish-script: yarn release
