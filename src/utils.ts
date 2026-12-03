@@ -34,9 +34,7 @@ export function getTsconfigWithContext(context: ChildContext | RuleContext) {
       const projects = Array.isArray(project) ? project : [project]
       for (const project of projects) {
         tsconfigResult = getTsconfig(
-          project === true
-            ? context.physicalFilename
-            : path.resolve(tsconfigRootDir, project),
+          project === true ? context.physicalFilename : path.resolve(tsconfigRootDir, project),
         )
         if (tsconfigResult) {
           break
